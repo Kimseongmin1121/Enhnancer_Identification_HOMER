@@ -1,0 +1,17 @@
+wget -nc ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR789/009/SRR7895909/SRR7895909_2.fastq.gz
+wget -nc ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR789/009/SRR7895909/SRR7895909_1.fastq.gz
+
+wget -nc ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR789/005/SRR7895915/SRR7895915_2.fastq.gz
+wget -nc ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR789/005/SRR7895915/SRR7895915_1.fastq.gz
+
+wget -nc ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR789/005/SRR7895915/SRR7895917_2.fastq.gz
+wget -nc ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR789/005/SRR7895915/SRR7895917_1.fastq.gz
+
+wget -nc ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR789/005/SRR7895915/SRR7895919_2.fastq.gz
+wget -nc ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR789/005/SRR7895915/SRR7895919_1.fastq.gz
+
+wget -nc ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR789/001/SRR7895951/SRR7895951_1.fastq.gz
+wget -nc ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR789/001/SRR7895951/SRR7895951_2.fastq.gz
+
+wget -nc ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR789/001/SRR7895951/SRR7895931_1.fastq.gz
+wget -nc ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR789/001/SRR7895951/SRR7895931_2.fastq.gz
