@@ -8,3 +8,14 @@ trim_galore --paired --fastqc --illumina 00.RawData/SRR7895917_1.fastq 00.RawDat
 trim_galore --paired --fastqc --illumina 00.RawData/SRR7895919_1.fastq 00.RawData/SRR7895919_2.fastq --output_dir 01.Trimming/ -j 12
 trim_galore --paired --fastqc --nextera 00.RawData/SRR7895951_1.fastq 00.RawData/SRR7895951_2.fastq --output_dir 01.Trimming/ -j 12
 trim_galore --paired --fastqc --nextera 00.RawData/SRR7895931_1.fastq 00.RawData/SRR7895931_2.fastq --output_dir 01.Trimming/ -j 12
+
+
+#SRR7895931은 fastQC결과 다른 adaptor가 보여서
+
+trim_galore --paired \
+  -a GATCGGAAGAGCACACGTCTGAACTCCAGTCACATCACGATCTCGTATG \
+  -a2 GATCGGAAGAGCGTCGTGTAGGGAAAGAGTGTAGATCTCGGTGGTCGCCG \
+  --length 30 \
+  --fastqc \
+  00.RawData/SRR7895931_1.fastq 00.RawData/SRR7895931_2.fastq --output_dir 01.Trimming/ -j 12
+코드 입력해서 진행함.
