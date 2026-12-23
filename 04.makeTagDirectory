@@ -1,0 +1,10 @@
+#TagDirectory를 만든다.
+#04.makeTagDirectory하위 폴더에 ATAC, H3K27ac, H3K4me1, H3K4me3, Input을 각각 나누어서 만든다.
+
+#mkdir 04.TagDirectory
+
+makeTagDirectory 04.TagDirectory/ATAC_TagDirectory 03.Filtering/SRR7895951.final.bam
+makeTagDirectory 04.TagDirectory/H3K27ac_TagDirectory 03.Filtering/SRR7895919.final.bam
+makeTagDirectory 04.TagDirectory/H3K4me1_TagDirectory 03.Filtering/SRR7895915.final.bam
+makeTagDirectory 04.TagDirectory/H3K4me3_TagDirectory 03.Filtering/SRR7895917.final.bam
+makeTagDirectory 04eTagDirectory/Input_TagDirectory 03.Filtering/SRR7895931.final.bam
