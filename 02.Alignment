@@ -2,8 +2,23 @@
 #reference는 mus_musculus의 GRCm38로 진행한다.
 #input은 trmming이 완료된 파일이며, output은 SAM형식으로 저장한다.
 
-bowtie2 -x reference/GRCm38 -p 12 -1 01.Trimming/SRR7895915_1_trimmed.fastq -2 01.Trimming/SRR7895915_2_trimmed.fastq --very-sensitive -S 02.Alignment/SRR7895915.sam
-bowtie2 -x reference/GRCm38 -p 12 -1 01.Trimming/SRR7895917_1_trimmed.fastq -2 01.Trimming/SRR7895917_2_trimmed.fastq --very-sensitive -S 02.Alignment/SRR7895917.sam
-bowtie2 -x reference/GRCm38 -p 12 -1 01.Trimming/SRR7895919_1_trimmed.fastq -2 01.Trimming/SRR7895919_2_trimmed.fastq --very-sensitive -S 02.Alignment/SRR7895919.sam
-bowtie2 -x reference/GRCm38 -p 12 -1 01.Trimming/SRR7895951_1_trimmed.fastq -2 01.Trimming/SRR7895951_2_trimmed.fastq --very-sensitive -S 02.Alignment/SRR7895951.sam
-bowtie2 -x reference/GRCm38 -p 12 -1 01.Trimming/SRR7895931_1_trimmed.fastq -2 01.Trimming/SRR7895931_2_trimmed.fastq --very-sensitive -S 02.Alignment/SRR7895931.sam
+bowtie2 -x bowtie2_index/GRCm38 -p 12 -1 01.Trimming/SRR7895915_1_val_1.fq -2 01.Trimming/SRR7895915_2_val_2.fq --very-sensitive -S 02.Alignment/SRR7895915.sam
+bowtie2 -x bowtie2_index/GRCm38 -p 12 -1 01.Trimming/SRR7895917_1_val_1.fq -2 01.Trimming/SRR7895917_2_val_2.fq --very-sensitive -S 02.Alignment/SRR7895917.sam
+bowtie2 -x bowtie2_index/GRCm38 -p 12 -1 01.Trimming/SRR7895919_1_val_1.fq -2 01.Trimming/SRR7895919_2_val_2.fq --very-sensitive -S 02.Alignment/SRR7895919.sam
+bowtie2 -x bowtie2_index/GRCm38 -p 12 -1 01.Trimming/SRR7895951_1_val_1.fq -2 01.Trimming/SRR7895951_2_val_2.fq --very-sensitive -S 02.Alignment/SRR7895951.sam
+bowtie2 -x bowtie2_index/GRCm38 -p 12 -1 01.Trimming/SRR7895931_1_val_1.fq -2 01.Trimming/SRR7895931_2_val_2.fq --very-sensitive -S 02.Alignment/SRR7895931.sam
+
+
+#alignment는 굉장히 오래걸리는 작업이라서 nohup로 실행함
+
+nohup bash -c '
+for s in SRR7895915 SRR7895917 SRR7895919 SRR7895951 SRR7895931; do
+    echo "=== Start $s: $(date) ==="
+    bowtie2 -x bowtie2_index/GRCm38 -p 12 \
+      -1 01.Trimming/${s}_1_val_1.fq \
+      -2 01.Trimming/${s}_2_val_2.fq \
+      --very-sensitive \
+      -S 02.Alignment/${s}.sam
+    echo "=== End $s: $(date) ==="
+done
+' > bowtie2_all.log 2>&1 &
