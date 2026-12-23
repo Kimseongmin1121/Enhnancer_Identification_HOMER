@@ -1,0 +1,8 @@
+#bigWig파일을 만든다.
+
+mkdir 05.bigwig
+
+makeUCSCfile 05.TagDirecotry/ATAC_TagDirectory -bigWig reference/chrom.size -o 05.bigwig/SRR7895951.bw
+makeUCSCfile 05.TagDirecotry/H3K4me1_TagDirectory -bigWig reference/chrom.size -o 05.bigwig/SRR7895915.bw
+makeUCSCfile 05.TagDirecotry/H3K4me3_TagDirectory -bigWig reference/chrom.size -o 05.bigwig/SRR7895917.bw
+makeUCSCfile 05.TagDirecotry/H3K27ac_TagDirectory -bigWig reference/chrom.size -o 05.bigwig/SRR7895919.bw
