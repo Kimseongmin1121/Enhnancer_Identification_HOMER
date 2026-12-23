@@ -2,7 +2,40 @@
 
 mkdir 05.bigwig
 
-makeUCSCfile 05.TagDirecotry/ATAC_TagDirectory -bigWig reference/chrom.size -o 05.bigwig/SRR7895951.bw
-makeUCSCfile 05.TagDirecotry/H3K4me1_TagDirectory -bigWig reference/chrom.size -o 05.bigwig/SRR7895915.bw
-makeUCSCfile 05.TagDirecotry/H3K4me3_TagDirectory -bigWig reference/chrom.size -o 05.bigwig/SRR7895917.bw
-makeUCSCfile 05.TagDirecotry/H3K27ac_TagDirectory -bigWig reference/chrom.size -o 05.bigwig/SRR7895919.bw
+makeUCSCfile 05.TagDirectory/ATAC_TagDirectory -bigWig reference/GRCm38.chrom.sizes -o 05.bigwig/SRR7895951.bw
+makeUCSCfile 05.TagDirectory/H3K4me1_TagDirectory -bigWig reference/GRCm38.chrom.size -o 05.bigwig/SRR7895915.bw
+makeUCSCfile 05.TagDirectory/H3K4me3_TagDirectory -bigWig reference/GRCm38.chrom.size -o 05.bigwig/SRR7895917.bw
+makeUCSCfile 05.TagDirectory/H3K27ac_TagDirectory -bigWig reference/GRCm38.chrom.size -o 05.bigwig/SRR7895919.bw
+
+
+#nohup처리구문
+
+cat << 'EOF' > run_make_bw.sh
+#!/bin/bash
+set -euo pipefail
+
+mkdir -p 05.bigwig
+
+# TagDirectory 경로와 출력 SRR 번호 매핑
+declare -A SAMPLES=(
+    ["ATAC_TagDirectory"]="SRR7895951"
+    ["H3K4me1_TagDirectory"]="SRR7895915"
+    ["H3K4me3_TagDirectory"]="SRR7895917"
+    ["H3K27ac_TagDirectory"]="SRR7895919"
+)
+
+for DIR in "${!SAMPLES[@]}"; do
+    SRR="${SAMPLES[$DIR]}"
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] BigWig 생성 시작: ${DIR} -> ${SRR}.bw"
+
+    makeUCSCfile "05.TagDirectory/${DIR}" \
+        -bigWig reference/chrom.size \
+        -fsize 1e20 \
+        -o "05.bigwig/${SRR}.bw"
+
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] 완료: ${SRR}.bw"
+done
+EOF
+
+chmod +x run_make_bw.sh
+nohup ./run_make_bw.sh > make_bw.log 2>&1 &
