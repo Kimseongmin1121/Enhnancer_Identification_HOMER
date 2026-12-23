@@ -7,4 +7,25 @@ makeTagDirectory 04.TagDirectory/ATAC_TagDirectory 03.Filtering/SRR7895951.final
 makeTagDirectory 04.TagDirectory/H3K27ac_TagDirectory 03.Filtering/SRR7895919.final.bam
 makeTagDirectory 04.TagDirectory/H3K4me1_TagDirectory 03.Filtering/SRR7895915.final.bam
 makeTagDirectory 04.TagDirectory/H3K4me3_TagDirectory 03.Filtering/SRR7895917.final.bam
-makeTagDirectory 04eTagDirectory/Input_TagDirectory 03.Filtering/SRR7895931.final.bam
+makeTagDirectory 04.TagDirectory/Input_TagDirectory 03.Filtering/SRR7895931.final.bam
+
+
+#nohup구문
+
+cat << 'EOF' > run_tagdir.sh
+#!/bin/bash
+set -euo pipefail
+
+mkdir -p 04.TagDirectory
+
+makeTagDirectory 04.TagDirectory/ATAC_TagDirectory 03.Filtering/SRR7895951.final.bam
+makeTagDirectory 04.TagDirectory/H3K27ac_TagDirectory 03.Filtering/SRR7895919.final.bam
+makeTagDirectory 04.TagDirectory/H3K4me1_TagDirectory 03.Filtering/SRR7895915.final.bam
+makeTagDirectory 04.TagDirectory/H3K4me3_TagDirectory 03.Filtering/SRR7895917.final.bam
+makeTagDirectory 04.TagDirectory/Input_TagDirectory 03.Filtering/SRR7895931.final.bam
+
+echo "모든 TagDirectory 생성이 완료되었습니다."
+EOF
+
+chmod +x run_tagdir.sh
+nohup ./run_tagdir.sh > tagdir.log 2>&1 &
