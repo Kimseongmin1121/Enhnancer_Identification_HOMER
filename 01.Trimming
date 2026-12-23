@@ -19,3 +19,5 @@ trim_galore --paired \
   --fastqc \
   00.RawData/SRR7895931_1.fastq 00.RawData/SRR7895931_2.fastq --output_dir 01.Trimming/ -j 12
 코드 입력해서 진행함.
+
+#후에 보니까 SRR7868931에서 옵션이 --nextera로 잘못되어있는걸 확인함. 아마 대신에 --illumina썼으면 제대로 코드가 돌어갔을것 같다. 
