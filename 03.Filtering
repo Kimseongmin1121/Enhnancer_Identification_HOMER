@@ -1,0 +1,21 @@
+#Filtering은 samtools와 sambamba를 활용한다.
+#BAM형식으로 변환, MAPQ filtering -> 이름순 정렬 -> fixmate -> 위치순 정렬 -> duplicate제거->미토콘드리아, PCR amplification 제거로 진행된다.
+
+#SRR7895915 관련 코드(H3K4me1)
+samtools view -@ 12 -b 02.Alignment/SRR7895915.sam -q 30 > 03.Filtering/SRR7895915.bam
+sambamba sort -t 12 -n -o 03.Filtering/SRR7895915.namesorted.bam 03.Filtering/SRR7895915.bam
+samtools fixmate -@ 12 03.Filtering/SRR7895915.namesorted.bam 03.Filtering/SRR7895915.mate.bam
+sambamba sort -t 12 -o 03.Filtering/SRR7895915.mate.bam 03.Filtering/SRR7895915.sorted.bam
+sambamba markdup -t 12 -r 03.Filtering/SRR7895915.sorted.bam 03.Filtering/SRR7895915.filtered.bam
+
+sambamba index -t 12 03.Filtering/SRR7895915.filtered.bam
+samtools idxstats -@ 12 03.Filtering/SRR7895915.filtered.bam | awk '$1 != "chrM" && $1 != "*" {print $1}' > keep_chrom.txt
+samtools view -@ 12 03.Filtering/SRR7895915.filtered.bam $(cat "keep_chrom.txt") > 03.Filtering/SRR7895915.final.bam
+
+#SRR7895917 관련 코드(H3K4me3)
+
+#SRR7895919 관련 코드(H3K27ac)
+
+#SRR7895951 관련 코드(ATAC)
+
+#SRR7895931 관련 코드(ChIP Input)
