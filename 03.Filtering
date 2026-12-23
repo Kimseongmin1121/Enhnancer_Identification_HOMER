@@ -2,20 +2,48 @@
 #BAM형식으로 변환, MAPQ filtering -> 이름순 정렬 -> fixmate -> 위치순 정렬 -> duplicate제거->미토콘드리아, PCR amplification 제거로 진행된다.
 
 #SRR7895915 관련 코드(H3K4me1)
-samtools view -@ 12 -b 02.Alignment/SRR7895915.sam -q 30 > 03.Filtering/SRR7895915.bam
+samtools view -@ 12 -b -q 30 -f 2 02.Alignment/SRR7895915.sam > 03.Filtering/SRR7895915.bam
 sambamba sort -t 12 -n -o 03.Filtering/SRR7895915.namesorted.bam 03.Filtering/SRR7895915.bam
-samtools fixmate -@ 12 03.Filtering/SRR7895915.namesorted.bam 03.Filtering/SRR7895915.mate.bam
-sambamba sort -t 12 -o 03.Filtering/SRR7895915.mate.bam 03.Filtering/SRR7895915.sorted.bam
+samtools fixmate -@ 12 -m 03.Filtering/SRR7895915.namesorted.bam 03.Filtering/SRR7895915.mate.bam
+sambamba sort -t 12 -o 03.Filtering/SRR7895915.sorted.bam 03.Filtering/SRR7895915.mate.bam
 sambamba markdup -t 12 -r 03.Filtering/SRR7895915.sorted.bam 03.Filtering/SRR7895915.filtered.bam
-
 sambamba index -t 12 03.Filtering/SRR7895915.filtered.bam
-samtools idxstats -@ 12 03.Filtering/SRR7895915.filtered.bam | awk '$1 != "chrM" && $1 != "*" {print $1}' > keep_chrom.txt
-samtools view -@ 12 03.Filtering/SRR7895915.filtered.bam $(cat "keep_chrom.txt") > 03.Filtering/SRR7895915.final.bam
+samtools idxstats 03.Filtering/SRR7895915.filtered.bam | awk '$1 != "chrM" && $1 != "*" {print $1}' > 03.Filtering/keep_chrom.txt
+samtools view -@ 12 -b 03.Filtering/SRR7895915.filtered.bam $(cat 03.Filtering/keep_chrom.txt) > 03.Filtering/SRR7895915.final.bam
+sambamba index -t 12 03.Filtering/SRR7895915.final.bam
 
-#SRR7895917 관련 코드(H3K4me3)
+#SRR7895917,(H3K4me3),SRR7895919 관련 코드(H3K27ac), SRR7895951(ATAC), SRR7895931(ChIP Input)에서 진행하기 위해 반복문, nohup사용
 
-#SRR7895919 관련 코드(H3K27ac)
+cat << 'EOF' > run_macs2.sh
+#!/bin/bash
+set -euo pipefail
 
-#SRR7895951 관련 코드(ATAC)
+# 결과 저장 디렉토리 생성
+OUTDIR="04.PeakCalling"
+mkdir -p "${OUTDIR}"
 
-#SRR7895931 관련 코드(ChIP Input)
+# 처리할 샘플 목록
+SAMPLES=("SRR7895915" "SRR7895917" "SRR7895919" "SRR7895931" "SRR7895951")
+
+for SAMPLE in "${SAMPLES[@]}"; do
+    echo "=========================================="
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] MACS2 시작: ${SAMPLE}"
+    echo "=========================================="
+
+    macs2 callpeak \
+        -t "03.Filtering/${SAMPLE}.final.bam" \
+        -f BAMPE \
+        -g hs \
+        -n "${SAMPLE}" \
+        --outdir "${OUTDIR}" \
+        -q 0.05 \
+        --keep-dup all
+
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] MACS2 완료: ${SAMPLE}"
+done
+
+echo "모든 샘플의 Peak Calling이 완료되었습니다."
+EOF
+
+chmod +x run_macs2.sh
+nohup ./run_macs2.sh > macs2.log 2>&1 &
