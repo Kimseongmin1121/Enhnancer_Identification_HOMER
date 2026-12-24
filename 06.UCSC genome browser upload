@@ -1,0 +1,7 @@
+track type=bigWig name="SRR7895915" description="H3K4me1" bigDataUrl=https://github.com/Kimseongmin1121/Enhancer-identification-data/raw/refs/heads/main/ChIP_Mus_musculus_H3K27ac_SRR7895919.bw
+
+track type=bigWig name="SRR7895917" description="H3K4me3" bigDataUrl=https://github.com/Kimseongmin1121/Enhancer-identification-data/raw/refs/heads/main/ChIP_Mus_musculus_H3K27ac_SRR7895919.bw
+
+track type=bigWig name="SRR7895919" description="H3K27ac" bigDataUrl=https://github.com/Kimseongmin1121/Enhancer-identification-data/raw/refs/heads/main/ChIP_Mus_musculus_H3K27ac_SRR7895919.bw
+
+track type=bigWig name="SRR7895951" description="ATAC" bigDataUrl=https://github.com/Kimseongmin1121/Enhancer-identification-data/raw/refs/heads/main/ChIP_Mus_musculus_H3K27ac_SRR7895919.bw
